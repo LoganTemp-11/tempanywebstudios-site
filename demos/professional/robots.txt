@@ -1,4 +1,4 @@
-# Ochil Ledger, a demonstration build by Tempany Web Studios.
+# Ferncraig Ledger, a demonstration build by Tempany Web Studios.
 #
 # Everything here is allowed to be crawled, because there is nothing on the
 # site a crawler should not see: no admin path, no staging copy, no customer
