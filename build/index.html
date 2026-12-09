@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Build Your Website Quote | Tempany Web Studios</title>
-<meta name="description" content="Pick your trade, pages and how customers book, and watch the price add up: £599 for five pages, £649 with my own booking system. Send it when it looks right.">
+<meta name="description" content="Pick Classic or Modern, your pages and how customers book, and watch the price add up: £599 for a five-page Classic site, £749 for Modern. Send it when it looks right.">
 <meta name="author" content="Logan Tempany">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tempanywebstudios.co.uk/build/">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#f5f5f2">
 <meta property="og:title" content="Build Your Website Quote | Tempany Web Studios">
-<meta property="og:description" content="Pick your trade, pages and how customers book, and watch the price add up: £599 for five pages, £649 with my own booking system. Send it when it looks right.">
+<meta property="og:description" content="Pick Classic or Modern, your pages and how customers book, and watch the price add up: £599 for a five-page Classic site, £749 for Modern. Send it when it looks right.">
 <meta property="og:url" content="https://tempanywebstudios.co.uk/build/">
 <meta property="og:site_name" content="Tempany Web Studios">
 <meta property="og:type" content="website">
@@ -80,6 +80,10 @@
   .bd__fine { margin: var(--sc-4) 0 0; color: var(--sc-ink-soft); font-size: var(--sc-t-xs); }
   .bd__go { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: var(--sc-4); border-radius: 3px; background: var(--sc-accent); color: var(--sc-accent-ink); font: 700 1.125rem/1.1 var(--sc-font-text); text-decoration: none; }
   .bd__send { margin-top: var(--sc-7); max-width: 46rem; }
+  .bd__launch { margin: var(--sc-4) 0 0; padding-top: var(--sc-3); border-top: 1px solid var(--tw-line-strong); font-size: var(--sc-t-sm); color: var(--sc-ink); }
+  .bd__styles { max-width: 46rem; border-top: 1px solid var(--tw-line-strong); padding-top: var(--sc-6); }
+  .bd__styles h2 { margin: 0 0 var(--sc-4); }
+  .bd__styles p { margin: 0 0 var(--sc-4); }
   .bd__send h2 { margin: 0 0 var(--sc-3); }
   :root:not(.js) [data-live] { display: none !important; }
   .bd__mini { display: none; }
@@ -96,7 +100,7 @@ addEventListener('pagereveal', function (e) {
 });
 </script>
 <script src="/tw-consent.js" defer></script>
-<script src="/tw-page.js?v=5" defer></script>
+<script src="/tw-page.js?v=6" defer></script>
 </head>
 <body>
 
@@ -149,7 +153,7 @@ addEventListener('pagereveal', function (e) {
   <section class="tw-page tw-opening" aria-labelledby="h1" style="min-height:0;display:block">
     <p class="tw-eyebrow">The Build</p>
     <h1 id="h1" style="margin:0 0 var(--sc-3)">Build your website, and see the price as you go</h1>
-    <p style="max-width:40rem;color:var(--sc-ink-soft);margin:0 0 var(--sc-6)">Four choices. The total adds up as you pick, and it's what you'd pay, in writing, before anything starts. Send it and I'll reply within one working day with an honest recommendation.</p>
+    <p style="max-width:40rem;color:var(--sc-ink-soft);margin:0 0 var(--sc-6)">Five choices. The total adds up as you pick, and it's what you'd pay, in writing, before anything starts. Send it and I'll reply within one working day with an honest recommendation.</p>
 
     <form id="build-form" class="bd" method="post" action="https://api.web3forms.com/submit">
       <input type="hidden" name="access_key" value="7148c950-d9f1-4d33-b78e-a411c89cb1e3">
@@ -171,7 +175,16 @@ addEventListener('pagereveal', function (e) {
         </fieldset>
 
         <fieldset class="bd__step">
-          <legend><span class="bd__n">02</span>How many pages?</legend>
+          <legend><span class="bd__n">02</span>Which style?</legend>
+          <div class="bd__opts">
+            <label class="bd__opt"><input type="radio" name="style" value="Classic" checked><b>Classic</b><small>Your rating, your number and a real photo first. &pound;599</small></label>
+            <label class="bd__opt"><input type="radio" name="style" value="Modern"><b>Modern</b><small>A scroll scene of your own at the top. <span id="bdModernPrice">&pound;749</span></small></label>
+          </div>
+          <p class="bd__hint">One example business, both ways: <a href="/demos/tullyhaugh/?layout=classic">Tullyhaugh Heating in Classic</a> and <a href="/demos/tullyhaugh/?layout=modern">in Modern</a>. <a href="#styles">Which one suits you?</a></p>
+        </fieldset>
+
+        <fieldset class="bd__step">
+          <legend><span class="bd__n">03</span>How many pages?</legend>
           <div class="bd__pages" data-live>
             <button type="button" id="bdLess" aria-label="One page fewer">&minus;</button>
             <output id="bdPagesOut" for="bdPages" aria-live="polite">5 pages</output>
@@ -179,21 +192,21 @@ addEventListener('pagereveal', function (e) {
             <input type="hidden" name="pages" id="bdPages" value="5">
           </div>
           <p class="bd__nojs">Five pages are included. If you need more, say so in the message at the end.</p>
-          <p class="bd__hint">Up to five are in the &pound;599: usually home, services, about, prices and contact. Each one after that is &pound;45.</p>
+          <p class="bd__hint">Up to five are in the price: usually home, services, about, prices and contact. Each one after that is &pound;45.</p>
         </fieldset>
 
         <fieldset class="bd__step">
-          <legend><span class="bd__n">03</span>How do customers book?</legend>
+          <legend><span class="bd__n">04</span>How do customers book?</legend>
           <div class="bd__opts">
             <label class="bd__opt"><input type="radio" name="booking" value="No bookings" data-add="0" checked><b>They call or message</b><small>No booking system</small></label>
-            <label class="bd__opt"><input type="radio" name="booking" value="Fresha" data-add="0"><b>Through Fresha</b><small>Set up and built in, in the &pound;599</small></label>
-            <label class="bd__opt"><input type="radio" name="booking" value="Own booking system" data-add="50" data-month="1"><b>My own booking system</b><small>&pound;649, with the care plan for 12 months</small></label>
+            <label class="bd__opt"><input type="radio" name="booking" value="Fresha" data-add="0"><b>Through Fresha</b><small>Set up and built in, no extra cost</small></label>
+            <label class="bd__opt"><input type="radio" name="booking" value="Own booking system" data-add="50" data-month="1"><b>My own booking system</b><small id="bdOwnNote">&pound;50 more, with the care plan for 12 months</small></label>
           </div>
           <p class="bd__hint"><a href="/booking/">How the booking system works, and the three-year sum against renting one.</a></p>
         </fieldset>
 
         <fieldset class="bd__step">
-          <legend><span class="bd__n">04</span>Anything on top?</legend>
+          <legend><span class="bd__n">05</span>Anything on top?</legend>
           <div class="bd__opts">
             <label class="bd__opt"><input type="checkbox" name="card_payment" value="Yes" id="bdCard" data-add="120"><b>Card payment at booking</b><small>From &pound;120, needs my booking system</small></label>
             <label class="bd__opt"><input type="checkbox" name="care_plan" value="Yes" id="bdCare"><b>The care plan</b><small>&pound;20 a month, cancel any time</small></label>
@@ -204,12 +217,13 @@ addEventListener('pagereveal', function (e) {
       <aside class="bd__sum" aria-labelledby="sum-h">
         <h2 id="sum-h">Your build</h2>
         <ul class="bd__lines" id="bdLines" data-live>
-          <li><span>Five-page website</span><strong>&pound;599</strong></li>
+          <li><span>Classic five-page website</span><strong>&pound;599</strong></li>
         </ul>
         <p class="bd__total" data-live><span>Total</span><output id="bdTotal" aria-live="polite">&pound;599</output></p>
         <p class="bd__month" id="bdMonth" data-live hidden></p>
-        <p class="bd__nojs">&pound;599 for five pages. &pound;649 with my own booking system. Extra pages &pound;45 each, card payment from &pound;120, the care plan &pound;20 a month.</p>
+        <p class="bd__nojs">Five pages: &pound;599 in Classic, &pound;749 in Modern. My own booking system is &pound;50 more. Extra pages &pound;45 each, card payment from &pound;120, the care plan &pound;20 a month.</p>
         <p class="bd__fine">&pound;200 to start, the rest when you approve it. No VAT. Your domain, hosting and code are in your name from day one; the domain's yearly fee goes to the registrar.</p>
+        <p class="bd__launch" data-launch hidden><strong>Launch week, 1 to 7 January 2027.</strong> Modern is &pound;599 instead of &pound;749, and Classic comes with my own booking system at no extra cost (the &pound;20 a month care plan still applies to it). Book by paying the &pound;200 to start in that week.</p>
         <a class="bd__go" href="#send">Send this build</a>
       </aside>
 
@@ -230,6 +244,16 @@ addEventListener('pagereveal', function (e) {
         <p class="tw-fine">Your details are sent securely to Tempany Web Studios. Nothing is agreed until you say yes in writing. <a href="/privacy/">Read the privacy notice.</a></p>
       </div>
     </form>
+  </section>
+
+  <section class="tw-page" id="styles" aria-labelledby="styles-h" style="min-height:0;display:block;padding-top:0">
+    <div class="bd__styles">
+      <h2 id="styles-h">Classic or Modern</h2>
+      <p><strong>Classic</strong> puts what makes the phone ring on the first screen: your Google rating, a big call or book button, and a real photo of you or your work. It suits trades, clinics and anyone whose customers already know what they need and only want to trust you and get in touch.</p>
+      <p><strong>Modern</strong> opens on one scene that belongs to your business, drawn in code and moving as you scroll: a heating engineer's thermal camera, the drive up to a holiday cottage, a flat white being made. On a phone, your call or book button stays pinned to the screen the whole way down. It suits businesses people choose on looks: caf&eacute;s, salons, holiday lets, makers.</p>
+      <p>Both are the same five pages, written from your own words, built by hand, in your name from day one and live in 10 to 14 days. Not sure which? Tell me what you do in the form above and I'll say which I'd pick.</p>
+      <p class="bd__hint">Three example businesses, each built both ways (invented businesses, built to show the styles): Tullyhaugh Heating, <a href="/demos/tullyhaugh/?layout=classic">Classic</a> or <a href="/demos/tullyhaugh/?layout=modern">Modern</a>; Ruighbeag Cottage, <a href="/demos/ruighbeag/?layout=classic">Classic</a> or <a href="/demos/ruighbeag/?layout=modern">Modern</a>; Gloaming Coffee, <a href="/demos/gloaming/?layout=classic">Classic</a> or <a href="/demos/gloaming/?layout=modern">Modern</a>.</p>
+    </div>
   </section>
 
 </main>
@@ -259,24 +283,31 @@ addEventListener('pagereveal', function (e) {
   function gbp(n) { return '£' + n.toLocaleString('en-GB'); }
   function pages() { return Math.max(MIN, Math.min(MAX, parseInt(pagesIn.value, 10) || 5)); }
   function booking() { var b = form.querySelector('input[name="booking"]:checked'); return b ? b : null; }
+  /* Launch week (1 to 7 January 2027, dates in tw-page.js): Modern drops to the Classic
+     price, and Classic gets the booking system at no extra cost. */
+  function launch() { return !!(window.twLaunch && window.twLaunch.on); }
   function state() {
     var p = pages(), b = booking(), own = !!(b && b.value === 'Own booking system');
+    var st = form.querySelector('input[name="style"]:checked'), modern = !!(st && st.value === 'Modern'), lw = launch();
     if (!own && card.checked) card.checked = false;
     card.disabled = !own;
-    var rows = [[p <= 5 ? (p === 5 ? 'Five-page website' : p + '-page website') : 'Five-page website', 599]];
+    var size = p < 5 ? p + '-page website' : 'five-page website';
+    var rows = [[(modern ? 'Modern ' : 'Classic ') + size + (modern && lw ? ', launch week' : ''), modern && !lw ? 749 : 599]];
     if (p > 5) rows.push([(p - 5) + ' extra page' + (p - 5 > 1 ? 's' : '') + ' at £45', (p - 5) * 45]);
     if (b && b.value === 'Fresha') rows.push(['Fresha bookings, built in', 0]);
-    if (own) rows.push(['My own booking system', 50]);
+    if (own) rows.push(lw && !modern ? ['My own booking system, free in launch week', 0] : ['My own booking system', 50]);
     if (card.checked) rows.push(['Card payment at booking (from)', 120]);
     var sum = rows.reduce(function (a, r) { return a + r[1]; }, 0);
     var monthly = own ? 'Care plan £20 a month for the first 12 months' : (care.checked ? 'Care plan £20 a month, cancel any time' : '');
-    return { p: p, b: b ? b.value : 'No bookings', own: own, card: card.checked, care: own || care.checked, rows: rows, sum: sum, from: card.checked, monthly: monthly };
+    return { style: modern ? 'Modern' : 'Classic', lw: lw, p: p, b: b ? b.value : 'No bookings', own: own, card: card.checked, care: own || care.checked, rows: rows, sum: sum, from: card.checked, monthly: monthly };
   }
   function render() {
     var bk = booking(), ownNow = !!(bk && bk.value === 'Own booking system');
     if (ownNow) { if (!care.disabled) care.dataset.was = care.checked ? '1' : ''; care.checked = true; care.disabled = true; }
     else if (care.disabled) { care.disabled = false; care.checked = care.dataset.was === '1'; }
     var s = state();
+    document.getElementById('bdModernPrice').textContent = s.lw ? '£599 in launch week' : '£749';
+    document.getElementById('bdOwnNote').textContent = s.lw ? 'Free with Classic in launch week, £50 with Modern; care plan for 12 months' : '£50 more, with the care plan for 12 months';
     out.textContent = s.p + (s.p === 1 ? ' page' : ' pages');
     less.disabled = s.p <= MIN; more.disabled = s.p >= MAX;
     lines.textContent = '';
@@ -293,6 +324,7 @@ addEventListener('pagereveal', function (e) {
   more.addEventListener('click', function () { pagesIn.value = pages() + 1; render(); });
   form.addEventListener('change', render);
   render();
+  document.addEventListener('DOMContentLoaded', render); /* tw-page.js has set twLaunch by then */
 
   form.noValidate = true;
   form.addEventListener('submit', async function (e) {
@@ -305,7 +337,7 @@ addEventListener('pagereveal', function (e) {
       return;
     }
     var s = state();
-    var summary = [String(data.get('trade') || 'Not picked'), s.p + ' pages', s.b, s.card ? 'card payment' : '', s.care ? 'care plan' : ''].filter(Boolean).join(' · ');
+    var summary = [String(data.get('trade') || 'Not picked'), s.style + (s.lw ? ' (launch week)' : ''), s.p + ' pages', s.b, s.card ? 'card payment' : '', s.care ? 'care plan' : ''].filter(Boolean).join(' · ');
     var payload = {
       access_key: String(data.get('access_key')),
       subject: 'A build from ' + String(data.get('name') || 'a visitor') + ': ' + (s.from ? 'from ' : '') + gbp(s.sum),

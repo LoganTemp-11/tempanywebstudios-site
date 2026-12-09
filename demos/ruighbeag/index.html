@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en-GB" data-layout-default="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruighbeag Cottage · Self-catering cottage in Highland Perthshire (demo)</title>
+<meta name="description" content="A two-bedroom self-catering cottage at the end of a single-track road in Highland Perthshire. Sleeps four, dogs welcome, book direct. A demonstration site by Tempany Web Studios.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tempanywebstudios.co.uk/demos/ruighbeag/">
+<meta name="theme-color" content="#2F3536">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruighbeag Cottage">
+<meta property="og:title" content="Ruighbeag Cottage · Highland Perthshire">
+<meta property="og:description" content="Sat nav gives up at the phone box. Scroll the last two miles to the door.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://tempanywebstudios.co.uk/demos/ruighbeag/">
+<meta property="og:image" content="https://tempanywebstudios.co.uk/demos/ruighbeag/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A single-track road through an autumn glen, sheep on the tarmac, a passing place sign">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tempanywebstudios.co.uk/demos/ruighbeag/assets/share.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/young-serif-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/alegreya-sans-400.woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  @font-face { font-family: "Young Serif"; src: url(assets/fonts/young-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Alegreya Sans"; src: url(assets/fonts/alegreya-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Alegreya Sans"; src: url(assets/fonts/alegreya-sans-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Alegreya Sans"; src: url(assets/fonts/alegreya-sans-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Alegreya Sans"; src: url(assets/fonts/alegreya-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    /* Palette, from the cottage itself:
+       harl   #EDEDE7  lime harling on the walls           (~60%, page field)
+       slate  #2F3536  the roof slates                      (~28%, text, the drive, the footer)
+       door   #8F261F  the front door                       (~10%, book-direct field and buttons) 8.0:1 under white text
+       moss   #586052  lichen on the garden wall            secondary text, 5.6:1 on harl
+       lamp   #F2C66A  lit window                           under 1%, the selected night */
+    --harl: #EDEDE7; --slate: #2F3536; --door: #8F261F; --moss: #586052; --lamp: #F2C66A;
+    --line: rgba(47,53,54,.18);
+    --rad: 2px;          /* stone and timber: square corners */
+    --gut: clamp(1.1rem, 4vw, 3.5rem);
+    --max: 76rem;
+    --serif: "Young Serif", Georgia, "Times New Roman", serif;
+    --callbar: 0px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--harl); color: var(--slate); font: 400 1.15rem/1.55 "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif; }
+  img, svg, canvas { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--slate); color: var(--harl); padding: .7rem 1rem; z-index: 100; }
+  .skip:focus { left: .5rem; top: .5rem; }
+  :focus-visible { outline: 3px solid var(--door); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; margin: 0; letter-spacing: -.005em; text-wrap: balance; }
+  p { margin: 0 0 1em; }
+
+  .hd .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.6rem; }
+  .mark { text-decoration: none; display: flex; align-items: baseline; gap: .8rem; }
+  .mark b { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; }
+  .mark span { color: var(--moss); font-size: 1rem; }
+  .hd__r { display: flex; align-items: center; gap: 1.5rem; }
+  .hd__r a { text-decoration: none; }
+  .hd__dates { font-weight: 700; border-bottom: 2px solid var(--door); }
+  @media (max-width: 860px) { .mark span, .hd__dates { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.6rem; padding: 0 1.8rem; background: var(--door); color: #FBF7F2; border: 0; border-radius: var(--rad); font: inherit; font-weight: 700; font-size: 1.2rem; text-decoration: none; cursor: pointer; transition: background .2s; }
+  .btn:hover { background: #761D17; }
+  .btn--harl { background: var(--harl); color: var(--door); }
+  .btn--harl:hover { background: #fff; }
+
+  /* ------------------------------------------------------------ first screen */
+  .first { padding: clamp(1rem, 3vw, 2.5rem) 0 clamp(2.5rem, 6vw, 5rem); }
+  .first .wrap { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: clamp(1.5rem, 4.5vw, 4.5rem); align-items: center; }
+  .first h1 { font-size: clamp(2.3rem, 4.2vw, 3.9rem); }
+  .first__line { font-size: clamp(1.15rem, 1.5vw, 1.3rem); margin: 1.1rem 0 1.3rem; max-width: 33rem; }
+  .rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: 0 0 1.6rem; }
+  .rating b { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; }
+  .rating small { color: var(--moss); font-size: .9rem; }
+  .first__or { margin: 1rem 0 0; color: var(--moss); }
+  .first__or a { color: var(--slate); font-weight: 700; }
+  .pic { margin: 0; }
+  .pic canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--rad); background: #C9C3B2; }
+  .pic figcaption { margin-top: .6rem; color: var(--moss); font-size: .95rem; font-style: italic; }
+  @media (max-width: 860px) { .first .wrap { grid-template-columns: 1fr; } }
+
+  /* ------------------------------------------------------------ the drive */
+  .intro { padding: 0 0 clamp(1.5rem, 3vw, 2.5rem); }
+  .intro .wrap { border-top: 1px solid var(--line); padding-top: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem; align-items: end; }
+  .intro h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
+  .intro p { margin: 0; max-width: 30rem; font-size: 1.2rem; }
+  @media (max-width: 860px) { .intro .wrap { grid-template-columns: 1fr; } }
+
+  .drive { position: relative; background: var(--slate); }
+  .js .drive { height: 470vh; }
+  .drive__stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+  .js .drive__stage { position: sticky; top: 0; }
+  .drive canvas { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--bar-h)); }
+  .drive { --bar-h: clamp(7.5rem, 17vh, 10rem); }
+  .route { position: absolute; left: var(--gut); right: var(--gut); top: 1.1rem; height: 2rem; pointer-events: none; color: #fff; font-size: .95rem; }
+  .route__line { position: absolute; left: 0; right: 0; top: .5rem; height: 2px; background: rgba(255,255,255,.55); }
+  .route__done { position: absolute; left: 0; top: .5rem; height: 2px; background: #fff; width: 0; }
+  .route__dot { position: absolute; top: .5rem; width: .9rem; height: .9rem; margin: -.4rem 0 0 -.45rem; border-radius: 50%; background: var(--door); border: 2px solid #fff; left: 0; }
+  .route__tick { position: absolute; top: 1.05rem; transform: translateX(-50%); white-space: nowrap; background: var(--slate); padding: 0 .4rem; border-radius: var(--rad); }
+  .route__tick::before { content: ""; position: absolute; left: 50%; top: -.75rem; width: 2px; height: .5rem; background: #fff; }
+  .route__tick:first-child { transform: none; } .route__tick:first-child::before { left: 0; }
+  .route__tick:last-child { transform: translateX(-100%); } .route__tick:last-child::before { left: auto; right: 0; }
+
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--bar-h); background: var(--slate); color: var(--harl); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; padding: 0 var(--gut); }
+  .dirs { list-style: none; margin: 0; padding: 0; position: relative; height: 100%; }
+  .dir { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s linear .4s; }
+  .dir.is-on { opacity: 1; visibility: visible; transition: opacity .4s, visibility 0s; }
+  .dir h3 { font-size: clamp(1.4rem, 2.6vw, 2.3rem); margin: 0 0 .35rem; color: #fff; }
+  .dir p { margin: 0; color: #C9CCC6; font-size: clamp(1rem, 1.3vw, 1.15rem); max-width: 46rem; }
+  .dir .btn { align-self: flex-start; margin-top: .5rem; min-height: 2.9rem; }
+  .miles { text-align: right; border-left: 1px solid rgba(237,237,231,.25); padding-left: 1.5rem; }
+  .miles b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+  .miles span { color: #C9CCC6; font-size: .95rem; }
+  @media (max-width: 860px) {
+    .drive { --bar-h: clamp(11rem, 30vh, 14rem); }
+    .bar { grid-template-columns: 1fr; gap: 0; padding-bottom: var(--callbar); align-content: start; }
+    .miles { position: absolute; right: var(--gut); top: -5.6rem; border: 0; padding: .5rem .8rem; background: var(--slate); border-radius: var(--rad); }
+    .miles b { font-size: 1.9rem; }
+    .miles span { font-size: .85rem; }
+    .dir { justify-content: flex-start; padding-top: 1.1rem; }
+    .dir h3 { font-size: 1.35rem; }
+    .dir p { font-size: 1rem; }
+    .route { font-size: .8rem; }
+    .route__tick:nth-child(3), .route__tick:nth-child(4) { display: none; }
+  }
+  html:not(.js) .dir { position: static; opacity: 1; visibility: visible; margin-bottom: 1rem; }
+  html:not(.js) .bar { position: static; height: auto; padding: 2rem var(--gut); }
+  html:not(.js) .drive canvas, html:not(.js) .route, html:not(.js) .miles { display: none; }
+  html:not(.js) .drive__stage { height: auto; }
+
+  /* ------------------------------------------------------------ inside */
+  .inside { padding: clamp(4rem, 9vw, 7.5rem) 0 clamp(3rem, 6vw, 5rem); }
+  .inside .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 5rem); }
+  .inside h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); margin-bottom: 1.2rem; }
+  .inside p { max-width: 30rem; }
+  .facts { margin: 0; }
+  .facts div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: .95rem 0; border-top: 1px solid var(--line); }
+  .facts div:last-child { border-bottom: 1px solid var(--line); }
+  .facts dt { font-weight: 700; }
+  .facts dd { margin: 0; color: #3F4544; }
+  @media (max-width: 860px) { .inside .wrap { grid-template-columns: 1fr; } .facts div { grid-template-columns: 1fr; gap: .1rem; } }
+
+  /* ------------------------------------------------------------ dates */
+  .dates { padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 6.5rem); }
+  .dates__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: end; margin-bottom: 2rem; }
+  .dates h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+  .dates__head p { margin: 0; color: var(--moss); }
+  .cal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(16rem, .8fr); gap: clamp(1.2rem, 3vw, 2.5rem); align-items: start; }
+  .month h3 { font-size: 1.4rem; margin-bottom: .7rem; }
+  .month table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .month th { font-weight: 500; font-size: .85rem; color: var(--moss); padding: 0 0 .4rem; }
+  .month td { padding: 2px; text-align: center; }
+  .month button { width: 100%; aspect-ratio: 1; min-height: 2.4rem; border: 1px solid var(--line); background: #F7F7F3; color: var(--slate); font: inherit; font-size: 1rem; border-radius: var(--rad); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .month button:hover { border-color: var(--slate); }
+  .month button[disabled] { background: transparent; color: rgba(47,53,54,.38); border-color: transparent; text-decoration: line-through; cursor: not-allowed; }
+  .month button.is-stay { background: var(--slate); color: #fff; border-color: var(--slate); }
+  .month button.is-arrive { background: var(--lamp); color: var(--slate); border-color: var(--slate); font-weight: 700; }
+  .quote { background: var(--slate); color: var(--harl); border-radius: calc(var(--rad) + 0px); padding: 1.4rem 1.4rem 1.5rem; }
+  .quote h3 { font-size: 1.35rem; color: #fff; margin-bottom: .8rem; }
+  .quote label { display: block; font-size: .95rem; margin: .8rem 0 .3rem; color: #C9CCC6; }
+  .quote select { width: 100%; min-height: 3rem; font: inherit; border-radius: var(--rad); border: 0; padding: 0 .7rem; background: var(--harl); color: var(--slate); }
+  .quote__sum { margin: 1.1rem 0 1.1rem; font-size: 1.05rem; }
+  .quote__sum b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.2rem; color: #fff; line-height: 1.1; }
+  .quote .btn { width: 100%; }
+  .key { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 1rem; font-size: .95rem; color: var(--moss); }
+  .rates { margin-top: 2.5rem; width: 100%; max-width: 46rem; border-collapse: collapse; }
+  .rates caption { text-align: left; font-family: var(--serif); font-size: 1.4rem; padding-bottom: .6rem; }
+  .rates th, .rates td { text-align: left; padding: .8rem 1rem .8rem 0; border-top: 1px solid var(--line); }
+  .rates td:last-child { text-align: right; padding-right: 0; font-weight: 700; white-space: nowrap; }
+  .rates tr:last-child th, .rates tr:last-child td { border-bottom: 1px solid var(--line); }
+  .rates th { font-weight: 500; }
+  @media (max-width: 1000px) { .cal { grid-template-columns: 1fr 1fr; } .quote { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .cal, .dates__head { grid-template-columns: 1fr; } }
+
+  /* ------------------------------------------------------------ book direct, faq, enquiry, footer */
+  .direct { background: var(--door); color: #FBF7F2; padding: clamp(3.5rem, 9vw, 7rem) 0; }
+  .direct .wrap { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
+  .direct h2 { font-size: clamp(2.3rem, 5.4vw, 4.8rem); line-height: 1.02; }
+  .direct p { font-size: 1.2rem; margin: 1.2rem 0 0; max-width: 38rem; }
+  .direct ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(251,247,242,.35); }
+  .direct li { padding: .7rem 0; border-bottom: 1px solid rgba(251,247,242,.35); }
+  @media (max-width: 860px) { .direct .wrap { grid-template-columns: 1fr; } }
+
+  .faq { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+  .faq .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 5vw, 5rem); }
+  .faq h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; padding: 1rem 2.5rem 1rem 0; font-weight: 700; font-size: 1.2rem; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: .2rem; top: .7rem; font-size: 1.6rem; font-weight: 400; color: var(--door); }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 0 0 1.2rem; max-width: 44rem; color: #3F4544; }
+  @media (max-width: 860px) { .faq .wrap { grid-template-columns: 1fr; } }
+
+  .ask { padding: 0 0 clamp(4rem, 8vw, 6.5rem); }
+  .ask .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 5vw, 5rem); border-top: 1px solid var(--line); padding-top: clamp(3rem, 6vw, 5rem); }
+  .ask h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+  .ask__side p { margin-top: 1rem; color: var(--moss); }
+  .ask__side a { color: var(--slate); font-weight: 700; }
+  form { display: grid; gap: 1rem; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: block; font-weight: 700; margin-bottom: .3rem; }
+  input, textarea, .ask select { width: 100%; font: inherit; color: var(--slate); background: #F8F8F4; border: 1px solid rgba(47,53,54,.45); border-radius: var(--rad); padding: .75rem .9rem; min-height: 3.2rem; }
+  textarea { min-height: 7rem; resize: vertical; }
+  .err { color: var(--door); font-size: .95rem; min-height: 1em; margin-top: .2rem; }
+  .form__note { color: var(--moss); font-size: .95rem; margin: 0; }
+  .form__ok { background: var(--slate); color: var(--harl); padding: 1rem 1.1rem; border-radius: var(--rad); }
+  .ask .btn { justify-self: start; }
+  @media (max-width: 860px) { .ask .wrap, .row2 { grid-template-columns: 1fr; } }
+
+  .ft { background: var(--slate); color: #D9DBD5; padding: 3rem 0 calc(3rem + var(--callbar)); font-size: 1rem; }
+  .ft .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; }
+  .ft b { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; color: #fff; display: block; margin-bottom: .4rem; }
+  .ft nav { display: flex; gap: .4rem 1.3rem; flex-wrap: wrap; justify-content: flex-end; align-content: start; }
+  .ft__demo { grid-column: 1 / -1; border-top: 1px solid rgba(237,237,231,.2); padding-top: 1.2rem; margin: 0; max-width: 62rem; color: #B9BCB6; }
+  @media (max-width: 860px) { .ft .wrap { grid-template-columns: 1fr; } .ft nav { justify-content: flex-start; } }
+
+  .callbar { display: none; }
+  @media (max-width: 860px) {
+    :root { --callbar: 4.4rem; }
+    .callbar { display: flex; gap: .6rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: .55rem .75rem calc(.55rem + env(safe-area-inset-bottom)); background: var(--harl); border-top: 1px solid var(--line); }
+    .callbar a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 3.3rem; border-radius: var(--rad); background: var(--door); color: #FBF7F2; font-weight: 700; text-decoration: none; font-size: 1.15rem; }
+  }
+  #consent { position: fixed; right: var(--gut); bottom: calc(1rem + var(--callbar)); z-index: 70; max-width: 27rem; background: var(--harl); color: var(--slate); border: 1px solid var(--slate); border-radius: var(--rad); padding: 1rem 1.1rem; font-size: 1rem; display: grid; gap: .7rem; }
+  #consent[hidden] { display: none; }
+  #consent p { margin: 0; }
+  #consent div { display: flex; gap: .6rem; }
+  #consent button { flex: 1; min-height: 2.8rem; font: inherit; font-weight: 700; border-radius: var(--rad); border: 1px solid var(--slate); background: transparent; color: var(--slate); cursor: pointer; }
+  #consent button:hover { background: var(--slate); color: var(--harl); }
+  @media (max-width: 860px) { #consent { left: .5rem; right: .5rem; top: .5rem; bottom: auto; max-width: none; font-size: .92rem; padding: .75rem .85rem; } #consent button { min-height: 2.5rem; } }
+  /* Modern: the drive is the first screen, the trust block follows it */
+  html[data-layout="modern"] .first .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  html[data-layout="modern"] .first { padding-top: clamp(3rem, 7vw, 5.5rem); }
+  .tws-layout { --tws-l-bg: var(--harl); --tws-l-ink: var(--slate); --tws-l-rad: var(--rad); --tws-l-gut: var(--gut); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Ruighbeag Cottage, home"><b>Ruighbeag</b><span>Self-catering, sleeps four</span></a>
+    <div class="hd__r">
+      <a class="hd__dates" href="#dates">Check dates</a>
+      <a href="tel:+441632960835">01632 960835</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="first" id="first-screen" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <h1 id="h1">Self-catering cottage in Highland Perthshire</h1>
+        <p class="first__line">Ruighbeag sleeps four at the end of a two-mile single-track road: a wood burner, dark skies, an enclosed garden for the dog, and nobody else in sight. Book direct with Morag and there are no booking-site fees.</p>
+        <p class="rating"><b>4.9</b><span>from 112 guest reviews</span><small>(example figures)</small></p>
+        <a class="btn" href="#dates">Check dates</a>
+        <p class="first__or">Or ring Morag on <a href="tel:+441632960835">01632 960835</a>, 9am to 8pm.</p>
+      </div>
+      <figure class="pic" data-layout-only="classic">
+        <canvas id="still" width="960" height="720" role="img" aria-label="A drawing of Ruighbeag from the gate: a white single-storey cottage with a slate roof, a red door, lit windows and smoke from the chimney, pines on either side."></canvas>
+        <figcaption>Ruighbeag from the gate on an October evening.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="intro" aria-labelledby="drive-h" data-layout-only="classic">
+    <div class="wrap">
+      <h2 id="drive-h">The last two miles</h2>
+      <p>Sat nav gives up at the phone box. These are the directions every guest gets with their booking. Scroll to drive them.</p>
+    </div>
+  </section>
+
+  <section class="drive" id="drive" data-modern-before="#first-screen" aria-label="The drive from the phone box to the cottage">
+    <div class="drive__stage">
+      <canvas id="road" aria-hidden="true"></canvas>
+      <div class="route" aria-hidden="true">
+        <div class="route__line"></div><div class="route__done" id="route-done"></div>
+        <div id="route-ticks"><span class="route__tick" style="left:0%">Phone box</span><span class="route__tick" data-at="grid">Cattle grid</span><span class="route__tick" data-at="bridge">Bridge</span><span class="route__tick" style="left:100%">Gate</span></div>
+        <div class="route__dot" id="route-dot"></div>
+      </div>
+      <div class="bar">
+        <ol class="dirs">
+          <li class="dir is-on" data-from="0" data-to="0.17">
+            <h3>Turn off at the red phone box</h3>
+            <p>It's on your left, just past the last farm. If your sat nav says to keep going, it's wrong. Fill up on the main road if you're low: there's no fuel after it.</p>
+          </li>
+          <li class="dir" data-from="0.17" data-to="0.43">
+            <h3>Two miles of single track</h3>
+            <p>Pull into a passing place on your left, or wait opposite one on your right. The grass down the middle is normal. Allow ten minutes, not four.</p>
+          </li>
+          <li class="dir" data-from="0.43" data-to="0.66">
+            <h3>Cattle grid, then the sheep</h3>
+            <p>They sit on the warm tarmac in the evening. Slow down and they'll move. Don't sound the horn; they only lie down again.</p>
+          </li>
+          <li class="dir" data-from="0.66" data-to="0.88">
+            <h3>Over the stone bridge</h3>
+            <p>The burn is loud after rain but the bridge has never flooded. Keep to the middle, the parapets are lower than they look.</p>
+          </li>
+          <li class="dir" data-from="0.88" data-to="1.01">
+            <h3>Green gate, you're here</h3>
+            <p>Park on the gravel. The key safe is by the door and the code is in your booking email. The wood burner is laid and there's milk in the fridge.</p>
+          </li>
+        </ol>
+        <div class="miles" aria-hidden="true"><b id="miles">2.4</b><span>miles to the door</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside" id="inside" aria-labelledby="inside-h">
+    <div class="wrap">
+      <div>
+        <h2 id="inside-h">What's at the end of the road</h2>
+        <p>An 1890s shepherd's cottage, re-roofed in 2019 with the original slates. Two bedrooms, one bathroom, a kitchen big enough to eat in and a sitting room that the wood burner heats on its own.</p>
+        <p>Morag lives at the farm you passed before the phone box and answers the phone herself.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Sleeps</dt><dd>Four: a double and a twin. A travel cot on request.</dd></div>
+        <div><dt>Wood burner</dt><dd>Logs in the shed, the first basket is on us.</dd></div>
+        <div><dt>Dogs</dt><dd>One dog, £20 a stay. The garden is fenced all round.</dd></div>
+        <div><dt>Wi-Fi</dt><dd>By satellite. Fine for email and video calls, slow for films.</dd></div>
+        <div><dt>Phone signal</dt><dd>None after the phone box, one bar on EE at the gate. There's a landline in the kitchen.</dd></div>
+        <div><dt>Parking</dt><dd>Two cars on the gravel. Fine in winter in anything with decent tyres.</dd></div>
+        <div><dt>Nearest shop</dt><dd>Nine miles, open until 6pm.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="dates" id="dates" aria-labelledby="dates-h">
+    <div class="wrap">
+      <div class="dates__head">
+        <h2 id="dates-h">Pick a night to arrive</h2>
+        <p>Three nights minimum, any day of the week. Crossed-out nights are booked. These dates are made up for the demo.</p>
+      </div>
+      <div class="cal" id="cal">
+        <div class="month" id="m0"></div>
+        <div class="month" id="m1"></div>
+        <aside class="quote" aria-live="polite">
+          <h3>Your stay</h3>
+          <p id="q-arrive">Choose an arrival night on the calendar.</p>
+          <label for="q-nights">Nights</label>
+          <select id="q-nights"><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select>
+          <p class="quote__sum"><b id="q-total">£0</b><span id="q-detail">Cleaning and logs included.</span></p>
+          <a class="btn btn--harl" href="#ask" id="q-go">Ask for these dates</a>
+        </aside>
+      </div>
+      <div class="key"><span>Yellow: arrival</span><span>Dark: nights you'd stay</span><span>Crossed out: booked</span></div>
+      <table class="rates">
+        <caption>What a night costs (example prices)</caption>
+        <tbody>
+          <tr><th scope="row">November to March</th><td>Three-night minimum</td><td>£135 a night</td></tr>
+          <tr><th scope="row">April to October</th><td>Three-night minimum</td><td>£165 a night</td></tr>
+          <tr><th scope="row">Christmas and New Year</th><td>Week only</td><td>£1,150</td></tr>
+          <tr><th scope="row">Dog</th><td>One, any size</td><td>£20 a stay</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="direct" aria-labelledby="direct-h">
+    <div class="wrap">
+      <div>
+        <h2 id="direct-h">Book with Morag, not a booking site</h2>
+        <p>The big sites add their fee to your price and take another slice from hers. Booking here, you pay the price on the calendar and she keeps all of it.</p>
+      </div>
+      <ul>
+        <li>25% to hold the dates</li>
+        <li>The rest four weeks before you arrive</li>
+        <li>Full refund up to six weeks out</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Before you book</h2>
+      <div>
+        <details><summary>Can we get there in winter?</summary><p>Usually. The council grits the road to the phone box and Morag clears the single track with the farm tractor. If it's closed she'll tell you the day before and move your dates.</p></details>
+        <details><summary>Is it dark at night?</summary><p>Very. There's no street lighting for nine miles, which is why guests come in winter for the stars. Bring a torch for the walk from the car.</p></details>
+        <details><summary>What time can we arrive?</summary><p>From 4pm, leaving by 10am. Later arrivals are fine: the porch light is on a timer until midnight.</p></details>
+        <details><summary>Is there a cot or high chair?</summary><p>Both, on request. Mention it when you ask for dates.</p></details>
+        <details><summary>Can we bring two dogs?</summary><p>One is the rule, because of the sheep on the hill. Ask Morag if your two are small and calm; she sometimes says yes.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask" id="ask" aria-labelledby="ask-h">
+    <div class="wrap">
+      <div class="ask__side">
+        <h2 id="ask-h">Ask for your dates</h2>
+        <p>Morag replies the same day, usually by early evening. Or ring her on <a href="tel:+441632960835">01632 960835</a>.</p>
+      </div>
+      <form id="enq" novalidate>
+        <div class="row2">
+          <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><div class="err" id="e-name"></div></div>
+          <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><div class="err" id="e-email"></div></div>
+        </div>
+        <div><label for="f-dates">Dates</label><input id="f-dates" name="dates" placeholder="Pick them on the calendar above, or type them here"><div class="err" id="e-dates"></div></div>
+        <div><label for="f-msg">Anything else (optional)</label><textarea id="f-msg" name="message" placeholder="Who's coming, the dog, a late arrival"></textarea></div>
+        <p class="form__note">This is a demonstration form. Nothing is sent and nothing leaves your browser. <a href="privacy.html">Privacy</a></p>
+        <button class="btn" type="submit">Send to Morag</button>
+        <div id="f-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="../_scroll/layout.js"></script>
+
+<footer class="ft">
+  <div class="wrap">
+    <div><b>Ruighbeag</b>Self-catering cottage, Highland Perthshire · <a href="tel:+441632960835">01632 960835</a></div>
+    <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" id="cookie-settings">Cookie settings</a></nav>
+    <p class="ft__demo">A demonstration site built by <a href="https://tempanywebstudios.co.uk/">Tempany Web Studios</a>. Ruighbeag Cottage, Morag, the road, the prices, the rating, the calendar and the phone number are invented. The pictures are drawn by code for this build. Want one like this for your let? £599, live in two weeks.</p>
+  </div>
+</footer>
+
+<div class="callbar"><a href="#dates">Check dates</a></div>
+
+<div id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>This demo sets no cookies and runs no analytics. A real site asks here before Google Analytics runs. <a href="privacy.html">What we'd collect</a></p>
+  <div><button type="button" data-consent="reject">No thanks</button><button type="button" data-consent="accept">That's fine</button></div>
+</div>
+
+<script src="assets/road.js" defer></script>
+<script src="../_scroll/lenis.min.js" defer></script>
+<script src="../_scroll/scroll.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var Road = window.TwsRoad;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the picture on the first screen: the last frame of the drive
+  var still = $('still'), stillRoad = Road && still && new Road(still, { p: 1 });
+  function drawStill() { if (stillRoad) stillRoad.draw(1); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawStill); else drawStill();
+
+  // the drive
+  var sec = $('drive'), dirs = [].slice.call(sec.querySelectorAll('.dir'));
+  var miles = $('miles'), dot = $('route-dot'), done = $('route-done');
+  [].forEach.call(document.querySelectorAll('[data-at]'), function (t) {
+    t.style.left = (Math.min(1, Road ? Road.landmarks[t.getAttribute('data-at')] : 0.5) * 100) + '%';
+  });
+  var road = Road && new Road($('road'), {
+    onRead: function (r) {
+      miles.textContent = r.miles.toFixed(1);
+      dot.style.left = (r.p * 100) + '%'; done.style.width = (r.p * 100) + '%';
+    }
+  });
+  var inView = false, p = 0, lastP = -1, n = 0;
+  function progress() {
+    var r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+    return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+  }
+  function tick(now) {
+    if (!inView) return;
+    p = progress(); n++;
+    // the chimney smoke moves on its own, so near the end keep drawing at a
+    // gentle rate even when the page is still
+    if (road && (p !== lastP || (p > 0.8 && !reduce && n % 2 === 0))) road.draw(p, now);
+    if (p !== lastP) {
+      for (var i = 0; i < dirs.length; i++) {
+        var on = p >= +dirs[i].dataset.from && p < +dirs[i].dataset.to;
+        if (on !== dirs[i].classList.contains('is-on')) dirs[i].classList.toggle('is-on', on);
+      }
+    }
+    lastP = p;
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var was = inView; inView = es[0].isIntersecting;
+      if (inView && !was) requestAnimationFrame(tick);
+    }, { rootMargin: '100px 0px' }).observe(sec);
+  } else { inView = true; requestAnimationFrame(tick); }
+  if (road) road.draw(0);
+  var rz;
+  addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { if (road) { road.resize(); road.draw(p); } if (stillRoad) { stillRoad.resize(); drawStill(); } }, 120);
+  }, { passive: true });
+
+  // the calendar: this month and next, booked nights made up but stable
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  function key(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
+  // stays of 3 to 7 nights start on some days and block the nights after them
+  var booked = {};
+  (function () {
+    var d = new Date(today); d.setDate(1);
+    var end = new Date(today.getFullYear(), today.getMonth() + 2, 1);
+    while (d < end) {
+      if (!booked[key(d)] && hash('s' + key(d)) < 0.2) {
+        var len = 3 + Math.floor(hash('l' + key(d)) * 5);
+        for (var i = 0; i < len; i++) { var x = new Date(d); x.setDate(d.getDate() + i); booked[key(x)] = 1; }
+        d.setDate(d.getDate() + len + 1);
+      } else d.setDate(d.getDate() + 1);
+    }
+  })();
+  function rate(d) { var m = d.getMonth(); return (m >= 3 && m <= 9) ? 165 : 135; }
+  var arrive = null;
+  function free(d, nights) {
+    for (var i = 0; i < nights; i++) { var x = new Date(d); x.setDate(d.getDate() + i); if (booked[key(x)]) return false; }
+    return true;
+  }
+  function render(el, y, m) {
+    var first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
+    var lead = (first.getDay() + 6) % 7;
+    var h = '<h3>' + MONTHS[m] + ' ' + y + '</h3><table><thead><tr>' + DAYS.map(function (d) { return '<th scope="col" abbr="' + d + '">' + d.slice(0, 2) + '</th>'; }).join('') + '</tr></thead><tbody><tr>';
+    for (var i = 0; i < lead; i++) h += '<td></td>';
+    for (var day = 1; day <= days; day++) {
+      var d = new Date(y, m, day), k = key(d);
+      var past = d < today, b = booked[k];
+      var label = DAYS[(d.getDay() + 6) % 7] + ' ' + day + ' ' + MONTHS[m] + (b ? ', booked' : past ? ', past' : ', £' + rate(d) + ' a night');
+      h += '<td><button type="button" data-k="' + k + '" aria-label="' + label + '"' + ((b || past) ? ' disabled' : '') + '>' + day + '</button></td>';
+      if ((lead + day) % 7 === 0 && day < days) h += '</tr><tr>';
+    }
+    h += '</tr></tbody></table>';
+    el.innerHTML = h;
+  }
+  render($('m0'), today.getFullYear(), today.getMonth());
+  var nm = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  render($('m1'), nm.getFullYear(), nm.getMonth());
+  function fmt(d) { return DAYS[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+  function update() {
+    var nights = +$('q-nights').value;
+    [].forEach.call(document.querySelectorAll('.month button'), function (b) { b.classList.remove('is-stay', 'is-arrive'); b.removeAttribute('aria-pressed'); });
+    if (!arrive) return;
+    var ok = free(arrive, nights), total = 0;
+    for (var i = 0; i < nights; i++) {
+      var x = new Date(arrive); x.setDate(arrive.getDate() + i); total += rate(x);
+      var btn = document.querySelector('[data-k="' + key(x) + '"]');
+      if (btn) btn.classList.add(i === 0 ? 'is-arrive' : 'is-stay');
+    }
+    var first = document.querySelector('[data-k="' + key(arrive) + '"]'); if (first) first.setAttribute('aria-pressed', 'true');
+    var leave = new Date(arrive); leave.setDate(arrive.getDate() + nights);
+    $('q-arrive').textContent = 'Arrive ' + fmt(arrive) + ', leave ' + fmt(leave) + '.';
+    $('q-total').textContent = ok ? '£' + total.toLocaleString('en-GB') : 'Not free';
+    $('q-detail').textContent = ok ? nights + ' nights. Cleaning and logs included, 25% to hold the dates.' : 'Some of those nights are booked. Try fewer nights or another day.';
+    $('f-dates').value = ok ? fmt(arrive) + ' for ' + nights + ' nights' : '';
+  }
+  $('cal').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]');
+    if (!b || b.disabled) return;
+    var parts = b.getAttribute('data-k').split('-');
+    arrive = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    update();
+  });
+  $('q-nights').addEventListener('change', update);
+
+  // demo form
+  var form = $('enq');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true, name = $('f-name'), email = $('f-email');
+    ['e-name', 'e-email'].forEach(function (id) { $(id).textContent = ''; });
+    name.removeAttribute('aria-invalid'); email.removeAttribute('aria-invalid');
+    if (!name.value.trim()) { ok = false; $('e-name').textContent = 'Your name, so Morag knows who to reply to.'; name.setAttribute('aria-invalid', 'true'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { ok = false; $('e-email').textContent = 'An email address Morag can reply to.'; email.setAttribute('aria-invalid', 'true'); }
+    if (!ok) { (name.getAttribute('aria-invalid') ? name : email).focus(); return; }
+    $('f-status').innerHTML = '<p class="form__ok">Thanks ' + name.value.trim().split(' ')[0].replace(/[<>&"]/g, '') + '. On a real site Morag would reply this evening. This demo sent nothing.</p>';
+    form.reset();
+  });
+
+  // cookie choice: functional only, nothing fires either way in the demo
+  var bar = $('consent'), stored = null;
+  try { stored = localStorage.getItem('rb-consent'); } catch (e) {}
+  if (!stored) bar.hidden = false;
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-consent]');
+    if (!b) return;
+    try { localStorage.setItem('rb-consent', b.getAttribute('data-consent')); } catch (e2) {}
+    bar.hidden = true;
+  });
+  $('cookie-settings').addEventListener('click', function (e) { e.preventDefault(); bar.hidden = false; bar.querySelector('button').focus(); });
+});
+</script>
+</body>
+</html>

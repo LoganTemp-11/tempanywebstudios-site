@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en-GB" data-layout-default="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tullyhaugh Heating &amp; Plumbing · Heating engineer in Alloa (demo)</title>
+<meta name="description" content="Boiler servicing, power flushes, breakdowns and new boilers across Alloa, the Hillfoots and Stirling. A demonstration site by Tempany Web Studios.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tempanywebstudios.co.uk/demos/tullyhaugh/">
+<meta name="theme-color" content="#16140F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tullyhaugh Heating &amp; Plumbing">
+<meta property="og:title" content="Tullyhaugh Heating &amp; Plumbing · Alloa">
+<meta property="og:description" content="Cold along the bottom of your radiators? Scroll and watch a power flush through a thermal camera.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://tempanywebstudios.co.uk/demos/tullyhaugh/">
+<meta property="og:image" content="https://tempanywebstudios.co.uk/demos/tullyhaugh/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A radiator seen through a thermal camera, hot along the top and cold along the bottom">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tempanywebstudios.co.uk/demos/tullyhaugh/assets/share.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-var.woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  @font-face { font-family: "Archivo"; src: url(assets/fonts/archivo-var.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  @font-face { font-family: "Red Hat Mono"; src: url(assets/fonts/red-hat-mono-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+  :root {
+    /* Palette, from the van and the job:
+       ink      #16140F  van tyre black, the lettering on the van        (~30%, thermal scene and footer text)
+       white    #F2F3F1  gloss radiator white                             (~55%, page field)
+       yellow   #F2C230  the yellow wrap on a gas pipe                    (~12%, the breakdown field and buttons)
+       grey     #55544F  secondary text on white, 6.8:1
+       copper   #A9561F  a 15mm copper elbow, used under 2% (links)       4.7:1 on white */
+    --ink: #16140F; --white: #F2F3F1; --yellow: #F2C230; --grey: #55544F; --copper: #A9561F;
+    --line: rgba(22,20,15,.16);
+    --rad: 3px;                       /* sheet steel and van panels: near-square */
+    --gut: clamp(1.1rem, 4vw, 3.5rem);
+    --max: 78rem;
+    --wide: 125%;
+    --callbar: 0px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.55 "Archivo", "Helvetica Neue", Arial, sans-serif; font-stretch: 100%; }
+  img, svg, canvas { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--yellow); color: var(--ink); padding: .7rem 1rem; z-index: 100; }
+  .skip:focus { left: .5rem; top: .5rem; }
+  :focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+  h1, h2, h3 { font-stretch: var(--wide); font-weight: 800; letter-spacing: -.015em; line-height: 1.02; margin: 0; text-wrap: balance; }
+  p { margin: 0 0 1em; }
+  .mono { font-family: "Red Hat Mono", ui-monospace, Menlo, monospace; font-weight: 500; }
+
+  /* ------------------------------------------------------------ header */
+  .hd { border-bottom: 1px solid var(--line); }
+  .hd .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+  .mark { display: flex; align-items: baseline; gap: .6rem; text-decoration: none; }
+  .mark b { font-stretch: var(--wide); font-weight: 900; font-size: 1.3rem; letter-spacing: -.01em; }
+  .mark span { font-size: .9rem; color: var(--grey); }
+  .hd nav { display: flex; gap: 1.4rem; font-size: .95rem; }
+  .hd nav a { text-decoration: none; }
+  .hd nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .hd__tel { font-weight: 700; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .hd nav { display: none; } .mark span { display: none; } }
+
+  /* ------------------------------------------------------------ first screen */
+  .first { padding: clamp(1.6rem, 4vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4.5rem); }
+  .first .wrap { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .first h1 { font-size: clamp(2.2rem, 3.7vw, 3.5rem); }
+  .first__line { font-size: clamp(1.05rem, 1.4vw, 1.2rem); margin: 1.1rem 0 1.4rem; max-width: 34rem; }
+  .stars { display: flex; align-items: center; gap: .6rem; margin: 0 0 1.5rem; flex-wrap: wrap; }
+  .stars__g { color: var(--ink); letter-spacing: .08em; font-size: 1.05rem; }
+  .stars b { font-size: 1.15rem; }
+  .stars small { color: var(--grey); font-size: .82rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.6rem; padding: 0 1.6rem; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--rad); font: inherit; font-weight: 800; font-stretch: 112%; font-size: 1.15rem; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+  .btn:hover { background: var(--ink); color: var(--yellow); }
+  .btn--ink { background: var(--ink); color: var(--yellow); }
+  .btn--ink:hover { background: var(--white); color: var(--ink); }
+  .first__hours { margin: 1.2rem 0 0; font-size: .95rem; color: var(--grey); max-width: 30rem; }
+  .first__hours a { color: var(--copper); }
+  /* the still: one frame from the camera, the problem before the fix */
+  .still { margin: 0; position: relative; border: 2px solid var(--ink); border-radius: calc(var(--rad) + 3px); padding: 6px; background: var(--ink); }
+  .still canvas { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--rad); }   /* inner = outer 6 minus padding 6 ... floor at 3 */
+  .still figcaption { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem .3rem .2rem; color: #D8D6CE; font-size: .85rem; }
+  .still figcaption .mono { color: var(--yellow); font-size: .8rem; }
+  @media (max-width: 860px) {
+    .first .wrap { grid-template-columns: 1fr; }
+    .still { order: 2; }
+  }
+
+  /* ------------------------------------------------------------ thermal scene */
+  .intro { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+  .intro .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: end; }
+  .intro h2 { font-size: clamp(1.9rem, 3.6vw, 3.1rem); }
+  .intro p { color: var(--grey); max-width: 30rem; }
+  @media (max-width: 860px) { .intro .wrap { grid-template-columns: 1fr; } }
+
+  .cam { position: relative; background: #04020F; color: #EDEBE4; }
+  .js .cam { height: 380vh; }
+  .cam__stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+  .js .cam__stage { position: sticky; top: 0; }
+  .cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hud { position: absolute; inset: 0; pointer-events: none; font-family: "Red Hat Mono", ui-monospace, Menlo, monospace; font-weight: 500; font-size: .82rem; font-variant-numeric: tabular-nums; }
+  .hud__tl { position: absolute; left: var(--gut); top: 1.2rem; display: flex; gap: 1.2rem; align-items: center; }
+  .hud__rec { width: .6rem; height: .6rem; border-radius: 50%; background: #F04A2E; }
+  .hud__tr { position: absolute; right: var(--gut); top: 1.1rem; text-align: right; line-height: 1.5; }
+  .hud__tr .hud__room { position: static; margin-bottom: .5rem; }
+  .hud__scale { position: absolute; right: var(--gut); top: 50%; transform: translateY(-50%); display: flex; gap: .55rem; align-items: stretch; height: 42vh; }
+  .hud__bar { width: .6rem; border: 1px solid rgba(255,255,255,.4); background: linear-gradient(to top, #040212, #220860, #600C80, #AA1A6C, #DE3E32, #F67A12, #FCBA28, #FFEC84, #FFFCE2); }
+  .hud__ticks { display: flex; flex-direction: column; justify-content: space-between; font-size: .72rem; color: #CFCBC0; }
+  .hud__spot { position: absolute; transform: translate(-50%, -50%); }
+  .hud__spot::before, .hud__spot::after { content: ""; position: absolute; background: #fff; left: 50%; top: 50%; }
+  .hud__spot::before { width: 34px; height: 1.5px; transform: translate(-50%, -50%); }
+  .hud__spot::after { width: 1.5px; height: 34px; transform: translate(-50%, -50%); }
+  .hud__spotv { position: absolute; left: 24px; top: -30px; white-space: nowrap; background: rgba(4,2,15,.7); padding: .15rem .4rem; border-radius: 2px; }
+  .hud__room { text-align: right; }
+  .hud__room b { display: block; font-family: "Archivo", sans-serif; font-stretch: var(--wide); font-weight: 800; font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.02em; color: #fff; }
+  .hud__room span { color: #CFCBC0; }
+
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step { position: absolute; left: var(--gut); bottom: clamp(1.5rem, 6vh, 4rem); width: min(29rem, 38vw); background: var(--white); color: var(--ink); border-radius: var(--rad); padding: 1.3rem 1.4rem 1.2rem; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+  .step.is-on { opacity: 1; visibility: visible; transition: opacity .45s ease, visibility 0s; }
+  .step h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); margin: 0 0 .6rem; }
+  .step p { margin: 0; font-size: 1rem; color: #3A3934; }
+  .step .mono { display: block; font-size: .78rem; color: var(--copper); margin: 0 0 .5rem; }
+  .step .btn { margin-top: 1rem; min-height: 3.1rem; font-size: 1.02rem; }
+  .cam__noscript { padding: 2rem var(--gut); }
+  @media (max-width: 860px) {
+    .hud__scale, .hud__mm { display: none; }
+    .hud__room b { font-size: 2rem; }
+    .step { left: .75rem; right: .75rem; width: auto; bottom: calc(.75rem + var(--callbar)); padding: 1rem 1.1rem; }
+    .step h3 { font-size: 1.25rem; }
+    .step p { font-size: .95rem; }
+  }
+  /* no script: the four steps become plain text under a still */
+  html:not(.js) .step { position: static; opacity: 1; visibility: visible; width: auto; margin: 0 var(--gut) 1rem; }
+  html:not(.js) .cam__stage { height: auto; }
+  html:not(.js) .hud { display: none; }
+
+  /* ------------------------------------------------------------ prices */
+  .prices { padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(3rem, 6vw, 5rem); }
+  .prices .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 5vw, 5rem); }
+  .prices h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+  .prices__side p { color: var(--grey); margin-top: 1.2rem; max-width: 22rem; }
+  .tariff { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+  .tariff caption { text-align: left; font-size: .9rem; color: var(--grey); padding-bottom: .8rem; }
+  .tariff th, .tariff td { text-align: left; padding: 1.05rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .tariff th { font-weight: 700; padding-right: 1.5rem; width: 38%; }
+  .tariff td:last-child { text-align: right; font-weight: 800; font-stretch: var(--wide); font-size: 1.25rem; white-space: nowrap; padding-left: 1rem; font-variant-numeric: tabular-nums; }
+  .tariff td.d { color: var(--grey); font-size: .97rem; }
+  .tariff tr:last-child th, .tariff tr:last-child td { border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .prices .wrap { grid-template-columns: 1fr; }
+    .tariff th { width: auto; }
+    .tariff td.d { display: none; }
+  }
+
+  /* ------------------------------------------------------------ breakdowns: the yellow field */
+  .nb { background: var(--yellow); padding: clamp(3.5rem, 9vw, 7.5rem) 0; }
+  .nb .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+  .nb h2 { font-size: clamp(2.6rem, 6.6vw, 5.8rem); line-height: .95; }
+  .nb__lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); margin: 1.4rem 0 2rem; max-width: 34rem; }
+  .towns { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+  .towns li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid rgba(22,20,15,.3); font-weight: 600; }
+  .towns li span { font-weight: 400; }
+  @media (max-width: 860px) { .nb .wrap { grid-template-columns: 1fr; } }
+
+  /* ------------------------------------------------------------ about, faq, contact */
+  .about { padding: clamp(3.5rem, 8vw, 6.5rem) 0 0; }
+  .about .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(1.5rem, 5vw, 5rem); }
+  .about h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+  .about p { max-width: 36rem; }
+  .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem 1.5rem; align-content: start; border-left: 3px solid var(--yellow); padding-left: 1.4rem; }
+  .facts dt { font-weight: 700; }
+  .facts dd { margin: 0 0 .6rem; color: var(--grey); }
+  @media (max-width: 860px) { .about .wrap { grid-template-columns: 1fr; } }
+
+  .faq { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+  .faq .wrap { max-width: 56rem; margin-left: max(var(--gut), calc((100vw - var(--max)) / 2 + var(--gut))); margin-right: auto; }
+  .faq h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom: 1.5rem; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.1rem 2.5rem 1.1rem 0; font-weight: 700; font-size: 1.1rem; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: .2rem; top: .8rem; font-size: 1.6rem; font-weight: 400; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 0 0 1.2rem; color: #3A3934; max-width: 46rem; }
+
+  .contact { background: var(--ink); color: var(--white); padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+  .contact .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 5rem); }
+  .contact h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+  .contact__tel { display: block; margin: 1.5rem 0 .5rem; font-stretch: var(--wide); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.6rem); color: var(--yellow); text-decoration: none; font-variant-numeric: tabular-nums; }
+  .contact__side p { color: #C9C7BF; max-width: 26rem; }
+  form { display: grid; gap: 1rem; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: block; font-weight: 600; margin-bottom: .35rem; font-size: .95rem; }
+  input, select, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--white); border: 2px solid var(--white); border-radius: var(--rad); padding: .8rem .9rem; min-height: 3.2rem; }
+  textarea { min-height: 7rem; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
+  .err { color: #FFB08A; font-size: .88rem; margin-top: .3rem; min-height: 1em; }
+  .form__note { color: #A9A79F; font-size: .85rem; margin: 0; }
+  .form__ok { background: var(--yellow); color: var(--ink); padding: 1rem 1.1rem; border-radius: var(--rad); font-weight: 600; }
+  .contact .btn { justify-self: start; }
+  @media (max-width: 860px) { .contact .wrap, .row2 { grid-template-columns: 1fr; } }
+
+  .ft { background: var(--yellow); padding: 2.5rem 0 calc(2.5rem + var(--callbar)); font-size: .92rem; }
+  .ft .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; }
+  .ft b { font-stretch: var(--wide); font-weight: 900; font-size: 1.2rem; display: block; margin-bottom: .4rem; }
+  .ft nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; justify-content: flex-end; align-content: start; }
+  .ft__demo { grid-column: 1 / -1; border-top: 1px solid rgba(22,20,15,.3); padding-top: 1.2rem; margin: 0; max-width: 60rem; }
+  @media (max-width: 860px) { .ft .wrap { grid-template-columns: 1fr; } .ft nav { justify-content: flex-start; } }
+
+  /* ------------------------------------------------------------ phone call bar and consent */
+  .callbar { display: none; }
+  @media (max-width: 860px) {
+    :root { --callbar: 4.4rem; }
+    .callbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: .55rem .75rem calc(.55rem + env(safe-area-inset-bottom)); background: var(--ink); }
+    .callbar a { flex: 1; display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.3rem; background: var(--yellow); color: var(--ink); border-radius: var(--rad); font-weight: 800; font-stretch: 112%; text-decoration: none; font-size: 1.08rem; }
+  }
+  #consent { position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + var(--callbar)); z-index: 70; max-width: 40rem; margin-left: auto; background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: calc(var(--rad) + 3px); padding: 1rem 1.1rem; display: grid; gap: .8rem; font-size: .92rem; }
+  #consent[hidden] { display: none; }
+  #consent p { margin: 0; }
+  #consent div { display: flex; gap: .6rem; }
+  #consent button { flex: 1; min-height: 2.9rem; font: inherit; font-weight: 700; border-radius: var(--rad); border: 2px solid var(--ink); background: var(--white); color: var(--ink); cursor: pointer; }
+  #consent button:hover { background: var(--ink); color: var(--white); }
+  @media (max-width: 860px) {
+    #consent { padding: .7rem .8rem; gap: .55rem; font-size: .82rem; left: .5rem; right: .5rem; top: .5rem; bottom: auto; }
+    #consent button { min-height: 2.5rem; }
+  }
+  /* Modern: the camera is the first screen, the trust block follows it */
+  html[data-layout="modern"] .first .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  html[data-layout="modern"] .first { padding-top: clamp(3rem, 7vw, 5.5rem); }
+  .tws-layout { --tws-l-bg: var(--yellow); --tws-l-ink: var(--ink); --tws-l-rad: var(--rad); --tws-l-gut: var(--gut); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Tullyhaugh Heating and Plumbing, home"><b>TULLYHAUGH</b><span>Heating &amp; Plumbing</span></a>
+    <nav aria-label="Main">
+      <a href="#prices">Prices</a>
+      <a href="#breakdowns">Breakdowns</a>
+      <a href="#questions">Questions</a>
+      <a href="#contact">Book</a>
+    </nav>
+    <a class="hd__tel" href="tel:+441632960472">01632 960472</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="first" id="first-screen" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <h1 id="h1">Heating engineer in Alloa and the Hillfoots</h1>
+        <p class="first__line">Graeme services, repairs and fits gas boilers in Alloa, Tullibody, Alva, Tillicoultry, Dollar and Stirling. Gas Safe registered, fourteen years on the tools, and he answers his own phone.</p>
+        <p class="stars"><span class="stars__g" aria-hidden="true">★★★★★</span><b>4.9</b><span>from 87 Google reviews</span><small>(example figures)</small></p>
+        <a class="btn" href="tel:+441632960472">Call 01632 960472</a>
+        <p class="first__hours">Phone answered 7am to 8pm, Saturdays until 1pm. No heating? Ring before 10am for a <a href="#breakdowns">same-day visit</a>.</p>
+      </div>
+      <figure class="still" data-layout-only="classic">
+        <canvas id="still" width="960" height="600" role="img" aria-label="A living-room radiator through a thermal camera: hot orange along the top, dark and cold along the bottom."></canvas>
+        <figcaption><span>Hot along the top, cold along the bottom: sludge.</span><span class="mono">Sp1 21.4°C</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="intro" aria-labelledby="cam-h" data-layout-only="classic">
+    <div class="wrap">
+      <h2 id="cam-h">Every service ends with the thermal camera on your radiators</h2>
+      <p>It shows what touching them can't: where the heat stops. Scroll and watch the same radiator before and after a power flush.</p>
+    </div>
+  </section>
+
+  <section class="cam" id="camera" data-modern-before="#first-screen" aria-label="A radiator through a thermal camera, before and after a power flush">
+    <div class="cam__stage">
+      <canvas id="thermal" aria-hidden="true"></canvas>
+      <div class="hud" aria-hidden="true">
+        <div class="hud__tl"><span class="hud__rec"></span><span id="hud-time">16:12</span><span>Living room</span></div>
+        <div class="hud__tr"><div class="hud__room"><b><span id="hud-room">15.8</span>°C</b><span>Room</span></div><div class="hud__mm">Max <span id="hud-max">49.6</span>°C</div><div class="hud__mm">Min <span id="hud-min">6.6</span>°C</div></div>
+        <div class="hud__scale"><div class="hud__ticks"><span>66</span><span>36</span><span>6</span></div><div class="hud__bar"></div></div>
+        <div class="hud__spot" id="hud-spot" style="left:55%;top:75%"><span class="hud__spotv">Sp1 <span id="hud-sp">21.4</span>°C</span></div>
+      </div>
+      <ol class="steps">
+        <li class="step is-on" data-from="0" data-to="0.27">
+          <span class="mono">16:12 · before</span>
+          <h3>Hot at the top, cold at the bottom</h3>
+          <p>That cold band is sludge: rust and grit from the inside of the pipes, settled along the bottom of the radiator over the years. The boiler works harder and the room never gets there.</p>
+        </li>
+        <li class="step" data-from="0.27" data-to="0.6">
+          <span class="mono">16:20 · power flush</span>
+          <h3>Clean water pushed through, one radiator at a time</h3>
+          <p>A pump on the system drives water and cleaner through each radiator until it runs clear at the drain. Watch the heat follow it across, flow end to return end.</p>
+        </li>
+        <li class="step" data-from="0.6" data-to="0.86">
+          <span class="mono">17:15 · an hour later</span>
+          <h3>Heat right into the bottom corners</h3>
+          <p>Same boiler, same radiator, same thermostat setting. The room climbs to 20.8°C and the boiler stops short-cycling.</p>
+        </li>
+        <li class="step" data-from="0.86" data-to="1.01">
+          <span class="mono">from £380</span>
+          <h3>A power flush for up to ten radiators, done in a day</h3>
+          <p>With a magnetic filter fitted after, so the sludge doesn't come back. Book before the cold snap fills the diary.</p>
+          <a class="btn" href="#contact">Book a power flush</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="prices" id="prices" aria-labelledby="prices-h">
+    <div class="wrap">
+      <div class="prices__side">
+        <h2 id="prices-h">What it costs</h2>
+        <p>Fixed prices for the jobs that are the same every time. Anything else gets a written quote after Graeme has seen it, and the quote is the price.</p>
+      </div>
+      <table class="tariff">
+        <caption>Example prices for this demonstration, including VAT where it applies.</caption>
+        <tbody>
+          <tr><th scope="row">Boiler service</th><td class="d">Strip-down, flue gas analysis, thermal check of every radiator, written report</td><td>£85</td></tr>
+          <tr><th scope="row">Landlord gas safety record</th><td class="d">Boiler, hob and fire, certificate emailed the same day</td><td>£70</td></tr>
+          <tr><th scope="row">Breakdown visit</th><td class="d">First hour on site, parts on top at what they cost us</td><td>£75</td></tr>
+          <tr><th scope="row">Power flush</th><td class="d">Up to ten radiators, magnetic filter fitted, inhibitor dosed</td><td>from £380</td></tr>
+          <tr><th scope="row">Radiator swap</th><td class="d">Like-for-like size, new valves, drained and refilled</td><td>from £180</td></tr>
+          <tr><th scope="row">New combi boiler, fitted</th><td class="d">Old one taken away, filter, smart thermostat, ten-year warranty</td><td>from £2,450</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="nb" id="breakdowns" aria-labelledby="nb-h">
+    <div class="wrap">
+      <div>
+        <h2 id="nb-h">No heating? Ring before 10am.</h2>
+        <p class="nb__lede">Graeme keeps the first slot of every weekday for breakdowns. Most are back on before tea, because the common boiler parts are already in the van.</p>
+        <a class="btn btn--ink" href="tel:+441632960472">Call 01632 960472</a>
+      </div>
+      <ul class="towns" aria-label="How quickly Graeme can usually get to you">
+        <li>Alloa, Sauchie, Tullibody <span>same day</span></li>
+        <li>Alva, Menstrie, Tillicoultry <span>same day</span></li>
+        <li>Dollar, Clackmannan, Kincardine <span>same day</span></li>
+        <li>Stirling, Bridge of Allan <span>next morning</span></li>
+        <li>Dunblane, Kinross <span>ask</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div>
+        <h2 id="about-h">One engineer, one van, your own phone number for him</h2>
+        <p>Graeme served his time with a Falkirk heating firm and went out on his own in 2016. He does every job himself, so the person who quotes is the person who turns up and the person who answers if something isn't right.</p>
+      </div>
+      <dl class="facts">
+        <dt>Gas Safe</dt><dd>Registered engineer, card shown at the door (number on request in this demo)</dd>
+        <dt>Boilers</dt><dd>Worcester Bosch, Vaillant, Ideal, Baxi, Viessmann</dd>
+        <dt>Guarantee</dt><dd>Twelve months on labour, manufacturer's warranty on parts</dd>
+        <dt>Paying</dt><dd>Card or bank transfer on completion, no deposit for repairs</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="faq" id="questions" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions people ask on the phone</h2>
+      <details><summary>How do I know if my radiators need a power flush?</summary><p>Cold along the bottom while the top is hot, radiators that need bleeding every few weeks, a noisy boiler, or brown water when you bleed one. A service includes the thermal check, so you will know before you pay for a flush.</p></details>
+      <details><summary>How long does a boiler service take?</summary><p>About an hour. You need to be in, the boiler needs to be reachable, and the heating will be off for most of that hour.</p></details>
+      <details><summary>Do you fit boilers on finance?</summary><p>Not directly. You get a fixed written quote, and you are free to pay it however suits you.</p></details>
+      <details><summary>Can you do the landlord certificate when the tenant is in?</summary><p>Yes. Give Graeme the tenant's number and he will arrange the time with them and send the certificate to you the same day.</p></details>
+      <details><summary>Do you work weekends?</summary><p>Saturday mornings for breakdowns and services that can't be done in the week. Sundays only for existing customers with no heating.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact__side">
+        <h2 id="contact-h">Book a service or a flush</h2>
+        <a class="contact__tel" href="tel:+441632960472">01632 960472</a>
+        <p>Or leave your details and Graeme will ring you back the same evening with a time.</p>
+      </div>
+      <form id="book" novalidate>
+        <div class="row2">
+          <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><div class="err" id="e-name"></div></div>
+          <div><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><div class="err" id="e-phone"></div></div>
+        </div>
+        <div><label for="f-job">What do you need?</label>
+          <select id="f-job" name="job">
+            <option>Boiler service</option><option>Power flush</option><option>Breakdown</option><option>Landlord gas safety record</option><option>New boiler quote</option><option>Something else</option>
+          </select></div>
+        <div><label for="f-msg">Anything Graeme should know (optional)</label><textarea id="f-msg" name="message" placeholder="Boiler make, which radiators are cold, best time to ring"></textarea></div>
+        <p class="form__note">This is a demonstration form. Nothing is sent and nothing leaves your browser. <a href="privacy.html">Privacy</a></p>
+        <button class="btn" type="submit">Ask for a callback</button>
+        <div id="f-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="../_scroll/layout.js"></script>
+
+<footer class="ft">
+  <div class="wrap">
+    <div><b>TULLYHAUGH</b>Heating &amp; Plumbing · Alloa and the Hillfoots · <a href="tel:+441632960472">01632 960472</a></div>
+    <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" id="cookie-settings">Cookie settings</a></nav>
+    <p class="ft__demo">A demonstration site built by <a href="https://tempanywebstudios.co.uk/">Tempany Web Studios</a>. Tullyhaugh Heating &amp; Plumbing, Graeme, the prices, the rating and the phone number are invented. The thermal pictures are drawn by code from a temperature grid, not photographed. Want one like this for your business? £599, live in two weeks.</p>
+  </div>
+</footer>
+
+<div class="callbar"><a href="tel:+441632960472">Call Graeme · 01632 960472</a></div>
+
+<div id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>This demo sets no cookies and runs no analytics. A real site asks here before Google Analytics runs. <a href="privacy.html">What we'd collect</a></p>
+  <div><button type="button" data-consent="reject">No thanks</button><button type="button" data-consent="accept">That's fine</button></div>
+</div>
+
+<script src="assets/thermal.js" defer></script>
+<script src="../_scroll/lenis.min.js" defer></script>
+<script src="../_scroll/scroll.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var T = window.TwsThermal;
+
+  // the still on the first screen: one frame, the problem
+  var still = document.getElementById('still');
+  if (T && still) new T(still, { p: 0.1 }).draw(0.1);
+
+  // the scroll scene
+  var sec = document.getElementById('camera');
+  var cv = document.getElementById('thermal');
+  var steps = [].slice.call(sec.querySelectorAll('.step'));
+  var $ = function (id) { return document.getElementById(id); };
+  var hud = { sp: $('hud-sp'), max: $('hud-max'), min: $('hud-min'), room: $('hud-room'), time: $('hud-time'), spot: $('hud-spot') };
+  var f1 = function (x) { return x.toFixed(1); };
+  var cam = T && new T(cv, {
+    live: true,
+    onRead: function (r) {
+      hud.sp.textContent = f1(r.spot); hud.max.textContent = f1(r.max); hud.min.textContent = f1(r.min);
+      hud.room.textContent = f1(r.room);
+      var mins = Math.round(16 * 60 + 12 + r.p * 63);
+      hud.time.textContent = Math.floor(mins / 60) + ':' + ('0' + mins % 60).slice(-2);
+      hud.spot.style.left = (r.sx * 100) + '%'; hud.spot.style.top = (r.sy * 100) + '%';
+    }
+  });
+  var inView = false, p = 0, lastP = -1, frame = 0;
+  function progress() {
+    var r = sec.getBoundingClientRect();
+    var span = sec.offsetHeight - innerHeight;
+    return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+  }
+  function setSteps(pp) {
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i], on = pp >= +s.dataset.from && pp < +s.dataset.to;
+      if (on !== s.classList.contains('is-on')) s.classList.toggle('is-on', on);
+    }
+  }
+  function tick() {
+    if (!inView) return;
+    p = progress();
+    frame++;
+    // redraw on every scroll change; while still, redraw every other frame so
+    // the sensor noise keeps the picture alive without burning the battery
+    if (cam && (p !== lastP || frame % 2 === 0)) cam.draw(p);
+    if (p !== lastP) setSteps(p);
+    lastP = p;
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var was = inView; inView = es[0].isIntersecting;
+      if (inView && !was) requestAnimationFrame(tick);
+    }, { rootMargin: '100px 0px' }).observe(sec);
+  } else { inView = true; requestAnimationFrame(tick); }
+  if (cam) cam.draw(0);
+  var rz;
+  addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { if (cam) { cam.resize(); cam.draw(p); } }, 120);
+  }, { passive: true });
+
+  // demo form: checks the fields, sends nothing
+  var form = $('book');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true, name = $('f-name'), phone = $('f-phone');
+    $('e-name').textContent = ''; $('e-phone').textContent = '';
+    name.removeAttribute('aria-invalid'); phone.removeAttribute('aria-invalid');
+    if (!name.value.trim()) { ok = false; $('e-name').textContent = 'Your name, so Graeme knows who he is ringing.'; name.setAttribute('aria-invalid', 'true'); }
+    if (phone.value.replace(/\D/g, '').length < 10) { ok = false; $('e-phone').textContent = 'A phone number with at least ten digits.'; phone.setAttribute('aria-invalid', 'true'); }
+    if (!ok) { (name.getAttribute('aria-invalid') ? name : phone).focus(); return; }
+    $('f-status').innerHTML = '<p class="form__ok">Thanks ' + name.value.trim().split(' ')[0].replace(/[<>&"]/g, '') + '. On a real site Graeme would ring you back this evening. This demo sent nothing.</p>';
+    form.reset();
+  });
+
+  // cookie choice: functional only, nothing fires either way in the demo
+  var bar = $('consent');
+  var stored = null;
+  try { stored = localStorage.getItem('th-consent'); } catch (e) {}
+  if (!stored) bar.hidden = false;
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-consent]');
+    if (!b) return;
+    try { localStorage.setItem('th-consent', b.getAttribute('data-consent')); } catch (e2) {}
+    bar.hidden = true;
+  });
+  $('cookie-settings').addEventListener('click', function (e) { e.preventDefault(); bar.hidden = false; bar.querySelector('button').focus(); });
+});
+</script>
+</body>
+</html>
