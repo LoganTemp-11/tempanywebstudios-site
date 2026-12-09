@@ -253,7 +253,7 @@ addEventListener('pagereveal', function (e) {
     var site = String(data.get('website') || '').trim();
     var payload = {
       access_key: String(data.get('access_key')),
-      subject: 'Free check: ' + site.slice(0, 80) + ' from ' + String(data.get('name') || 'a visitor'),
+      subject: 'Free check request from ' + String(data.get('name') || 'a visitor'), // no web address here: a domain in the subject is a spam signal
       from_name: 'Tempany Web Studios website',
       name: String(data.get('name') || ''),
       business: String(data.get('business') || ''),
