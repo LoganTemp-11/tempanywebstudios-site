@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-layout-default="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -96,7 +96,7 @@
   @media (max-width: 860px) { .intro .wrap { grid-template-columns: 1fr; } }
 
   .drive { position: relative; background: var(--slate); }
-  .js .drive { height: 640vh; }
+  .js .drive { height: 470vh; }
   .drive__stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
   .js .drive__stage { position: sticky; top: 0; }
   .drive canvas { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--bar-h)); }
@@ -238,6 +238,10 @@
   #consent button { flex: 1; min-height: 2.8rem; font: inherit; font-weight: 700; border-radius: var(--rad); border: 1px solid var(--slate); background: transparent; color: var(--slate); cursor: pointer; }
   #consent button:hover { background: var(--slate); color: var(--harl); }
   @media (max-width: 860px) { #consent { left: .5rem; right: .5rem; top: .5rem; bottom: auto; max-width: none; font-size: .92rem; padding: .75rem .85rem; } #consent button { min-height: 2.5rem; } }
+  /* Modern: the drive is the first screen, the trust block follows it */
+  html[data-layout="modern"] .first .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  html[data-layout="modern"] .first { padding-top: clamp(3rem, 7vw, 5.5rem); }
+  .tws-layout { --tws-l-bg: var(--harl); --tws-l-ink: var(--slate); --tws-l-rad: var(--rad); --tws-l-gut: var(--gut); }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
@@ -255,7 +259,7 @@
 </header>
 
 <main id="main">
-  <section class="first" aria-labelledby="h1">
+  <section class="first" id="first-screen" aria-labelledby="h1">
     <div class="wrap">
       <div>
         <h1 id="h1">Self-catering cottage in Highland Perthshire</h1>
@@ -264,21 +268,21 @@
         <a class="btn" href="#dates">Check dates</a>
         <p class="first__or">Or ring Morag on <a href="tel:+441632960835">01632 960835</a>, 9am to 8pm.</p>
       </div>
-      <figure class="pic">
+      <figure class="pic" data-layout-only="classic">
         <canvas id="still" width="960" height="720" role="img" aria-label="A drawing of Ruighbeag from the gate: a white single-storey cottage with a slate roof, a red door, lit windows and smoke from the chimney, pines on either side."></canvas>
         <figcaption>Ruighbeag from the gate on an October evening.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="intro" aria-labelledby="drive-h">
+  <section class="intro" aria-labelledby="drive-h" data-layout-only="classic">
     <div class="wrap">
       <h2 id="drive-h">The last two miles</h2>
       <p>Sat nav gives up at the phone box. These are the directions every guest gets with their booking. Scroll to drive them.</p>
     </div>
   </section>
 
-  <section class="drive" id="drive" aria-label="The drive from the phone box to the cottage">
+  <section class="drive" id="drive" data-modern-before="#first-screen" aria-label="The drive from the phone box to the cottage">
     <div class="drive__stage">
       <canvas id="road" aria-hidden="true"></canvas>
       <div class="route" aria-hidden="true">
@@ -411,6 +415,7 @@
     </div>
   </section>
 </main>
+<script src="../_scroll/layout.js"></script>
 
 <footer class="ft">
   <div class="wrap">
@@ -438,7 +443,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // the picture on the first screen: the last frame of the drive
-  var still = $('still'), stillRoad = Road && new Road(still, { p: 1 });
+  var still = $('still'), stillRoad = Road && still && new Road(still, { p: 1 });
   function drawStill() { if (stillRoad) stillRoad.draw(1); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawStill); else drawStill();
 

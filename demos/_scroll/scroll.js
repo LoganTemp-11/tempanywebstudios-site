@@ -5,8 +5,8 @@
      <script src="../_scroll/lenis.min.js" defer></script>
      <script src="../_scroll/scroll.js" defer></script>
 
-   Smooth scroll: a mouse wheel or trackpad glides instead of jumping in
-   100px steps. Touch scrolling is left native (phones already glide), and
+   Smooth scroll: a notched mouse wheel glides instead of jumping in 100px
+   steps. Trackpads and touch are left native (they already glide), and
    visitors who ask their device for reduced motion get the normal scroll.
    Anything that scrolls inside the page (a panel, a menu) keeps its own wheel.
 
@@ -40,16 +40,34 @@
   document.head.appendChild(st);
   if (film) root.classList.add('is-film');
 
+  // A Mac trackpad or Magic Mouse already scrolls with its own momentum.
+  // Smoothing it a second time is what makes a page feel floaty and late, so
+  // those gestures are left to the browser and only a notched mouse wheel is
+  // smoothed. Trackpads send small pixel deltas; in Chrome and Safari their
+  // legacy wheelDelta is exactly -3 times deltaY. Once a gesture reads as a
+  // trackpad, the rest of it stays native.
+  var padUntil = 0;
+  function isPad(e) {
+    if (!e || e.type !== 'wheel') return false;
+    var now = performance.now();
+    var pad = e.deltaMode === 0 && (
+      (e.wheelDeltaY !== undefined && e.wheelDeltaY !== 0 && e.wheelDeltaY === -3 * e.deltaY) ||
+      (Math.abs(e.deltaY) < 40 && e.deltaY % 1 !== 0) || e.deltaX !== 0);
+    if (pad) padUntil = now + 220;
+    return pad || now < padUntil;
+  }
+
   var lenis = null;
   if (window.Lenis && (!reduce || film)) {
     lenis = new window.Lenis({
-      lerp: 0.085,
-      wheelMultiplier: 0.9,
+      lerp: 0.12,
+      wheelMultiplier: 1,
       smoothWheel: true,
       syncTouch: false,
       allowNestedScroll: true,
       anchors: true,
-      autoRaf: true
+      autoRaf: true,
+      virtualScroll: function (d) { return !isPad(d.event); }
     });
     window.tdLenis = lenis;
   }

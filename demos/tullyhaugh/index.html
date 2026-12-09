@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-layout-default="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -101,7 +101,7 @@
   @media (max-width: 860px) { .intro .wrap { grid-template-columns: 1fr; } }
 
   .cam { position: relative; background: #04020F; color: #EDEBE4; }
-  .js .cam { height: 520vh; }
+  .js .cam { height: 380vh; }
   .cam__stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
   .js .cam__stage { position: sticky; top: 0; }
   .cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -232,6 +232,10 @@
     #consent { padding: .7rem .8rem; gap: .55rem; font-size: .82rem; left: .5rem; right: .5rem; top: .5rem; bottom: auto; }
     #consent button { min-height: 2.5rem; }
   }
+  /* Modern: the camera is the first screen, the trust block follows it */
+  html[data-layout="modern"] .first .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  html[data-layout="modern"] .first { padding-top: clamp(3rem, 7vw, 5.5rem); }
+  .tws-layout { --tws-l-bg: var(--yellow); --tws-l-ink: var(--ink); --tws-l-rad: var(--rad); --tws-l-gut: var(--gut); }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
@@ -252,7 +256,7 @@
 </header>
 
 <main id="main">
-  <section class="first" aria-labelledby="h1">
+  <section class="first" id="first-screen" aria-labelledby="h1">
     <div class="wrap">
       <div>
         <h1 id="h1">Heating engineer in Alloa and the Hillfoots</h1>
@@ -261,21 +265,21 @@
         <a class="btn" href="tel:+441632960472">Call 01632 960472</a>
         <p class="first__hours">Phone answered 7am to 8pm, Saturdays until 1pm. No heating? Ring before 10am for a <a href="#breakdowns">same-day visit</a>.</p>
       </div>
-      <figure class="still">
+      <figure class="still" data-layout-only="classic">
         <canvas id="still" width="960" height="600" role="img" aria-label="A living-room radiator through a thermal camera: hot orange along the top, dark and cold along the bottom."></canvas>
         <figcaption><span>Hot along the top, cold along the bottom: sludge.</span><span class="mono">Sp1 21.4°C</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="intro" aria-labelledby="cam-h">
+  <section class="intro" aria-labelledby="cam-h" data-layout-only="classic">
     <div class="wrap">
       <h2 id="cam-h">Every service ends with the thermal camera on your radiators</h2>
       <p>It shows what touching them can't: where the heat stops. Scroll and watch the same radiator before and after a power flush.</p>
     </div>
   </section>
 
-  <section class="cam" id="camera" aria-label="A radiator through a thermal camera, before and after a power flush">
+  <section class="cam" id="camera" data-modern-before="#first-screen" aria-label="A radiator through a thermal camera, before and after a power flush">
     <div class="cam__stage">
       <canvas id="thermal" aria-hidden="true"></canvas>
       <div class="hud" aria-hidden="true">
@@ -397,6 +401,7 @@
     </div>
   </section>
 </main>
+<script src="../_scroll/layout.js"></script>
 
 <footer class="ft">
   <div class="wrap">
