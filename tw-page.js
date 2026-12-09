@@ -71,6 +71,20 @@
     });
   })();
 
+  /* Dated offers. Anything marked data-launch stays hidden until the launch week is
+     announced and is taken away once it ends, so no page ever shows a stale offer.
+     ?launch shows it early, for checking a preview. Dates are UTC, which is UK time in
+     winter. The Build page reads window.twLaunch for its prices. */
+  (function () {
+    var ANNOUNCE = Date.UTC(2026, 11, 26), START = Date.UTC(2027, 0, 1), END = Date.UTC(2027, 0, 8);
+    var now = Date.now(), force = /[?&]launch\b/.test(location.search);
+    window.twLaunch = { on: force || (now >= START && now < END), start: START, end: END };
+    var show = force || (now >= ANNOUNCE && now < END);
+    document.querySelectorAll('[data-launch]').forEach(function (el) {
+      if (show) el.hidden = false; else if (now >= END) el.remove();
+    });
+  })();
+
   /* Flags the body once scrolled, so the bar on top can draw its rule. */
   (function () {
     var ticking = false;
