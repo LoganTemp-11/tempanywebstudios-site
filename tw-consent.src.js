@@ -154,7 +154,7 @@
 
   // The lead (C10): once per successful enquiry, for what is allowed now; only the form's name goes.
   window.twLead = function (name) {
-    if (typeof name !== 'string' || !/^(home|build|audit|stirling)$/.test(name) || !wanted(state)) return;
+    if (typeof name !== 'string' || !/^(home|build|audit|stirling|check)$/.test(name) || !wanted(state)) return;
     if (!loaded) setup();   // sent before load: the yes is already given
     if (state.analytics) gtag('event', 'generate_lead', { send_to: GA4, form_name: name });
     if (state.ads && adsOK) gtag('event', 'conversion', { send_to: ADS + '/' + LABEL });

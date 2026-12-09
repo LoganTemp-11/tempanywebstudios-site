@@ -784,7 +784,7 @@ addEventListener('pagereveal', function (e) {
             </select>
           </label>
         </div>
-        <label class="tw-field"><span>Current website <em>optional, if this is about fixing what you have</em></span><input type="url" name="website" inputmode="url" placeholder="https://yourbusiness.co.uk"></label>
+        <label class="tw-field"><span>Current website <em>optional, if this is about fixing what you have</em></span><input type="text" name="website" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="yourbusiness.co.uk"></label>
         <label class="tw-field"><span>Tell me about the job</span><textarea name="message" rows="4" placeholder="What does your business do, and what would you like the website to achieve?" required></textarea></label>
         <input type="checkbox" name="botcheck" class="tw-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <button class="tw-submit" type="submit">Send it</button>
