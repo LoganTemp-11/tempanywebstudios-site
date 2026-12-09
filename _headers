@@ -50,3 +50,7 @@
 
 /
   Link: </scrollcraft.min.css?v=4>; rel=preload; as=style, </fonts.css?v=2>; rel=preload; as=style, </tw-base.css?v=1>; rel=preload; as=style
+
+# Temporary hosting for scheduled social posts (branch only, never merged).
+/social-temp/*
+  X-Robots-Tag: noindex, nofollow
