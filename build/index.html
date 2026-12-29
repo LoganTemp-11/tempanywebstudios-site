@@ -177,7 +177,7 @@ addEventListener('pagereveal', function (e) {
         <fieldset class="bd__step">
           <legend><span class="bd__n">02</span>Which style?</legend>
           <div class="bd__opts">
-            <label class="bd__opt"><input type="radio" name="style" value="Classic" checked><b>Classic</b><small>Your rating, your number and a real photo first. &pound;599</small></label>
+            <label class="bd__opt"><input type="radio" name="style" value="Classic" checked><b>Classic</b><small>Your rating, your number and a real photo first. &pound;599 if you book by 28 February 2027, &pound;749 from 1 March</small></label>
             <label class="bd__opt"><input type="radio" name="style" value="Modern"><b>Modern</b><small>A scroll scene of your own at the top. <span id="bdModernPrice">&pound;749</span></small></label>
           </div>
           <p class="bd__hint">An example of each: <a href="/demos/cairnfold/">Cairnfold Construction is Classic</a>, <a href="/demos/gloaming/">Gloaming Coffee is Modern</a>. <a href="#styles">Which one suits you?</a></p>
@@ -221,10 +221,10 @@ addEventListener('pagereveal', function (e) {
         </ul>
         <p class="bd__total" data-live><span>Total</span><output id="bdTotal" aria-live="polite">&pound;599</output></p>
         <p class="bd__month" id="bdMonth" data-live hidden></p>
-        <p class="bd__nojs">Five pages: &pound;599 in Classic, &pound;749 in Modern. My own booking system is &pound;50 more. Extra pages &pound;45 each, card payment from &pound;120, the care plan &pound;20 a month.</p>
+        <p class="bd__nojs">Five pages: &pound;599 in Classic (booked by 28 February 2027), &pound;749 in Modern. My own booking system is &pound;50 more. Extra pages &pound;45 each, card payment from &pound;120, the care plan &pound;20 a month.</p>
         <p class="bd__fine">&pound;200 to start, the rest when you approve it. No VAT. Your domain, hosting and code are in your name from day one; the domain's yearly fee goes to the registrar.</p>
-        <p class="bd__launch" data-launch hidden><strong>Launch week, 1 to 7 January 2027.</strong> Modern is &pound;599 instead of &pound;749, and Classic comes with my own booking system at no extra cost (the &pound;20 a month care plan still applies to it). Book by paying the &pound;200 to start in that week.</p>
         <a class="bd__go" href="#send">Send this build</a>
+        <p class="bd__launch" data-launch hidden><strong>Launch week, 1 to 7 January 2027:</strong> Modern &pound;599, and Classic gets my booking system at no extra cost (care plan still applies). Pay the &pound;200 to start that week.</p>
       </aside>
 
       <div class="bd__send tw-form" id="send" style="grid-column:1/-1">
@@ -252,7 +252,7 @@ addEventListener('pagereveal', function (e) {
       <p><strong>Classic</strong> puts what makes the phone ring on the first screen: your Google rating, a big call or book button, and a real photo of you or your work. It suits trades, clinics and anyone whose customers already know what they need and only want to trust you and get in touch.</p>
       <p><strong>Modern</strong> opens on one scene that belongs to your business and moves as you scroll: a shot of espresso being pulled for a caf&eacute;, a radiator through a thermal camera for a heating engineer, the drive up to a holiday cottage. On a phone, your call or book button stays pinned to the screen the whole way down. It suits businesses people choose on looks: caf&eacute;s, salons, holiday lets, makers.</p>
       <p>Both are the same five pages, written from your own words, built by hand, in your name from day one and live in 10 to 14 days. Not sure which? Tell me what you do in the form above and I'll say which I'd pick.</p>
-      <p class="bd__hint">Two example businesses, invented to show what a site can do. <a href="/demos/cairnfold/">Cairnfold Construction</a> is Classic: the trade, the town, the rating and a call button first, with the house going up on its plot as you scroll. <a href="/demos/gloaming/">Gloaming Coffee</a> is Modern: it opens on the shot being pulled. Real client sites are in <a href="/library/">the Library</a>.</p>
+      <p class="bd__hint">Two example businesses, invented to show what a site can do. <a href="/demos/cairnfold/">Cairnfold Construction</a> is Classic: the trade, the town, the rating and a call button first. <a href="/demos/gloaming/">Gloaming Coffee</a> is Modern: it opens on the shot being pulled. Real client sites are in <a href="/library/">the Library</a>.</p>
     </div>
   </section>
 
@@ -283,9 +283,15 @@ addEventListener('pagereveal', function (e) {
   function gbp(n) { return '£' + n.toLocaleString('en-GB'); }
   function pages() { return Math.max(MIN, Math.min(MAX, parseInt(pagesIn.value, 10) || 5)); }
   function booking() { var b = form.querySelector('input[name="booking"]:checked'); return b ? b : null; }
-  /* Launch week (1 to 7 January 2027, dates in tw-page.js): Modern drops to the Classic
-     price, and Classic gets the booking system at no extra cost. */
-  function launch() { return !!(window.twLaunch && window.twLaunch.on); }
+  /* Launch week (1 to 7 January 2027): Modern drops to the Classic price, and Classic gets
+     the booking system at no extra cost. The clock is read on every render, so a tab left
+     open over midnight quotes the right price and sends it. The dates live in tw-page.js;
+     this fallback only covers the moment before that deferred file runs, and must match. */
+  function launch() {
+    var L = window.twLaunch || { force: /[?&]launch\b/.test(location.search), start: Date.UTC(2027, 0, 1), end: Date.UTC(2027, 0, 8) };
+    var n = Date.now();
+    return !!(L.force || (n >= L.start && n < L.end));
+  }
   function state() {
     var p = pages(), b = booking(), own = !!(b && b.value === 'Own booking system');
     var st = form.querySelector('input[name="style"]:checked'), modern = !!(st && st.value === 'Modern'), lw = launch();
@@ -325,6 +331,8 @@ addEventListener('pagereveal', function (e) {
   form.addEventListener('change', render);
   render();
   document.addEventListener('DOMContentLoaded', render); /* tw-page.js has set twLaunch by then */
+  addEventListener('pageshow', render); /* Back restores the choices after both renders above */
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
 
   form.noValidate = true;
   form.addEventListener('submit', async function (e) {
