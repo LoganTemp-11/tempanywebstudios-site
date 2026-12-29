@@ -233,7 +233,7 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}p{margin:0;text-wrap:pretty}
 <li><b>About Julie</b><span>Thirty years, the Cocker specialism, and what to expect on a first visit.</span></li>
 <li><b>Waiting list</b><span>For new clients while the books are closed, so nobody has to message to ask.</span></li>
 </ol>
-<div class="price"><p class="big">£599</p><small>Fixed. Five pages, built properly for phones, your own web address, set up so Google can find you, one round of changes, and I do the launch. Ten to fourteen days once I have your text and photos. £200 to start, £399 when you are happy with it. In November the booking diary goes in at no extra cost and with no monthly fee.</small>
+<div class="price"><p class="big">£599</p><small>Fixed. Five pages, built properly for phones, your own web address, set up so Google can find you, one round of changes, and I do the launch. Ten to fourteen days once I have your text and photos. £200 to start, £399 when you are happy with it. The booking diary is £50 more.</small>
 <p style="margin-top:12px;font-size:.95rem">You own the address and the site from day one. If you ever stop using me, it all stays yours.</p><p class="sig">Logan</p></div>
 </div>
 </section>
@@ -242,7 +242,7 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}p{margin:0;text-wrap:pretty}
 <h2 id="h-faq">Questions people ask first</h2>
 <div class="faq">
 <details><summary>What does it cost?</summary><p>£599, fixed. £200 to start and £399 when you are happy with it. No hosting bill on top.</p></details>
-<details><summary>Is the booking diary extra?</summary><p>Not in November. It goes in for the same £599 with no monthly fee. The deal ends on 30 November.</p></details>
+<details><summary>Is the booking diary extra?</summary><p>It is £50 more, so £649, with the care plan at £20 a month for its first 12 months. <span data-launch hidden>In launch week, 1 to 7 January 2027, it goes in at no extra cost if you pay the &pound;200 to start in that week.</span></p></details>
 <details><summary>Do I lose control of my diary?</summary><p>No. You choose which slots show as free each week, and nothing is booked until you confirm it. If you would rather keep some regulars on the phone, you can.</p></details>
 <details><summary>What about new clients while I'm full?</summary><p>They see that the books are closed and can join a waiting list, so you stop getting the same message over and over.</p></details>
 <details><summary>What happens to my Facebook page?</summary><p>Nothing. It stays as it is, and the site links to it. People who are not on Facebook can see your dogs and your prices too.</p></details>
@@ -322,4 +322,5 @@ next.addEventListener('click',()=>{if(w<weeks.length-1){w++;if(sel)reset();draw(
 draw();
 })();
 </script>
+<script>/* Launch week, 1 to 7 January 2027: shown from 26 December, removed after 7 January (UTC, which is UK time in winter). ?launch shows it early. */(function(){var A=Date.UTC(2026,11,26),E=Date.UTC(2027,0,8),n=Date.now(),f=/[?&]launch\b/.test(location.search);document.querySelectorAll("[data-launch]").forEach(function(el){if(f||(n>=A&&n<E))el.hidden=false;else if(n>=E)el.remove();});})();</script>
 </body></html>
